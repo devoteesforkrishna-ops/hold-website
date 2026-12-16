@@ -12,6 +12,8 @@ const stats = [
   { value: programPercent, format: 'percent' as const, label: 'goes straight to programs' },
 ];
 const testimonial = testimonials[0];
+// A quote attributed to a real person goes live only once they've approved it.
+const showTestimonial = testimonial && (testimonial.approved || import.meta.env.DEV);
 ---
 
 <BaseLayout>
@@ -109,26 +111,35 @@ const testimonial = testimonials[0];
     </div>
   </section>
 
-  <!-- Testimonial -->
-  <section class="bg-accent-50 py-20 sm:py-28" aria-labelledby="testimonial-title">
-    <div class="container-page">
-      <h2 id="testimonial-title" class="sr-only">What our volunteers say</h2>
-      <figure class="mx-auto max-w-3xl text-center">
-        <svg aria-hidden="true" viewBox="0 0 48 48" class="mx-auto size-12 text-gold-500" fill="currentColor"
-          ><path
-            d="M14 36c-4.4 0-8-3.6-8-8 0-8.8 5.4-16 14-18l1 3c-5 1.6-8 5-8.6 9H14c4.4 0 8 3.6 8 7s-3.6 7-8 7zm22 0c-4.4 0-8-3.6-8-8 0-8.8 5.4-16 14-18l1 3c-5 1.6-8 5-8.6 9H36c4.4 0 8 3.6 8 7s-3.6 7-8 7z"
-          ></path></svg
-        >
-        <blockquote class="mt-8">
-          <p class="font-display text-2xl leading-snug font-medium text-ink sm:text-4xl">“{testimonial.quote}”</p>
-        </blockquote>
-        <figcaption class="mt-8 text-base">
-          <span class="font-semibold text-ink">{testimonial.name}</span>
-          <span class="text-muted"> · {testimonial.role}</span>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
+  <!-- Testimonial: an unapproved draft shows only in local preview (npm run dev), never on the live site -->
+  {
+    showTestimonial && (
+      <section class="bg-accent-50 py-20 sm:py-28" aria-labelledby="testimonial-title">
+        <div class="container-page">
+          <h2 id="testimonial-title" class="sr-only">
+            What our volunteers say
+          </h2>
+          <figure class="mx-auto max-w-3xl text-center">
+            {!testimonial.approved && (
+              <p class="mx-auto mb-6 w-fit rounded-full border-2 border-dashed border-gold-600 bg-white px-4 py-1.5 text-sm font-semibold text-ink">
+                Draft, not yet approved by {testimonial.name}. Hidden on the live site.
+              </p>
+            )}
+            <svg aria-hidden="true" viewBox="0 0 48 48" class="mx-auto size-12 text-gold-500" fill="currentColor">
+              <path d="M14 36c-4.4 0-8-3.6-8-8 0-8.8 5.4-16 14-18l1 3c-5 1.6-8 5-8.6 9H14c4.4 0 8 3.6 8 7s-3.6 7-8 7zm22 0c-4.4 0-8-3.6-8-8 0-8.8 5.4-16 14-18l1 3c-5 1.6-8 5-8.6 9H36c4.4 0 8 3.6 8 7s-3.6 7-8 7z" />
+            </svg>
+            <blockquote class="mt-8">
+              <p class="font-display text-2xl leading-snug font-medium text-ink sm:text-4xl">“{testimonial.quote}”</p>
+            </blockquote>
+            <figcaption class="mt-8 text-base">
+              <span class="font-semibold text-ink">{testimonial.name}</span>
+              <span class="text-muted"> · {testimonial.role}</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+    )
+  }
 
   <!-- Why volunteer -->
   <section class="section" aria-labelledby="why-title">

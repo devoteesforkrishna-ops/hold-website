@@ -1,6 +1,5 @@
 {
-  "_placeholders": "Leave ein or phone empty to hide them on the site. Values marked PLACEHOLDER below are not real yet: every dollar amount, totals, project goals and the testimonial. Replace them before launch.",
-
+  "_placeholders": "Leave ein or phone empty to hide them on the site. Values marked PLACEHOLDER below are not real yet: every dollar amount, totals and project goals. Replace them before launch.",
   "org": {
     "name": "Home of Love and Devotion",
     "shortName": "HOLD",
@@ -13,7 +12,7 @@
     "email": "holdfoundation.dnd@gmail.com",
     "phone": "",
     "address": "Fort Worth, TX",
-        "instagram": {
+    "instagram": {
       "url": "https://www.instagram.com/dallas_nepali_devotees/",
       "handle": "@dallas_nepali_devotees",
       "note": "Follow us on Instagram for kirtan and mantra meditation gatherings."
@@ -23,9 +22,8 @@
       "recipient": "holdfoundation.dnd@gmail.com",
       "recipientName": "HOLD Foundation"
     },
-    "volunteerPortal":"https://hold-foundation-volunteer.pages.dev"
+    "volunteerPortal": "https://hold-foundation-volunteer.pages.dev"
   },
-
   "inspiration": {
     "kicker": "Inspired by the Bhagavad Gita",
     "sanskrit": "सर्वभूतहिते रताः",
@@ -34,15 +32,21 @@
     "source": "Bhagavad Gita 5.25",
     "url": "https://vedabase.io/en/library/bg/5/25/"
   },
-
   "values": [
-    { "title": "Love", "body": "We approach every person with compassion, dignity and respect." },
-    { "title": "Devotion", "body": "We bring commitment and care to the work we share." },
-    { "title": "Service", "body": "We put our time and talents to work for our communities." }
+    {
+      "title": "Love",
+      "body": "We approach every person with compassion, dignity and respect."
+    },
+    {
+      "title": "Devotion",
+      "body": "We bring commitment and care to the work we share."
+    },
+    {
+      "title": "Service",
+      "body": "We put our time and talents to work for our communities."
+    }
   ],
-
   "fiscalYear": "2026",
-
   "totals": {
     "raised": 50000,
     "donors": 300,
@@ -50,7 +54,6 @@
     "volunteers": 120,
     "volunteerHours": 5000
   },
-
   "categories": [
     {
       "id": "outreach",
@@ -93,7 +96,6 @@
       "description": "Administration, events and donor outreach."
     }
   ],
-
   "projects": [
     {
       "id": "nepal-flood-relief",
@@ -156,111 +158,236 @@
       "featured": false
     }
   ],
-
   "departments": [
     {
       "id": 1,
       "name": "Community Outreach & Service",
       "lead": "Mr. Prabhu Acharya and Mr. Rajit Parajuli & Team",
       "description": "Support neighbors through practical service and humanitarian outreach.",
-      "activities": ["Food and clothing donation drives", "Community service projects", "Disaster relief", "Humanitarian assistance", "Community health and wellness", "Supporting underserved families", "Event logistics"]
+      "activities": [
+        "Food and clothing donation drives",
+        "Community service projects",
+        "Disaster relief",
+        "Humanitarian assistance",
+        "Community health and wellness",
+        "Supporting underserved families",
+        "Event logistics"
+      ]
     },
     {
       "id": 2,
       "name": "Education & Youth Development",
       "lead": "Ms. Nisha Poudel Aryal & Team",
       "description": "Help young people grow through learning, mentorship and leadership.",
-      "activities": ["Youth mentorship", "Academic tutoring", "Leadership development", "Career guidance", "Scholarship programs", "Language and cultural education", "Children's educational activities", "Life skills workshops"]
+      "activities": [
+        "Youth mentorship",
+        "Academic tutoring",
+        "Leadership development",
+        "Career guidance",
+        "Scholarship programs",
+        "Language and cultural education",
+        "Children's educational activities",
+        "Life skills workshops"
+      ]
     },
     {
       "id": 3,
       "name": "Family & Human Development",
       "lead": "Ms. Mana Krishna Adhikari and Ms. Suiktiti Adhikari",
       "description": "Support the wellbeing and development of individuals and families.",
-      "activities": ["Parenting workshops", "Family wellness programs", "Women empowerment", "Senior citizen support", "Personal development", "Emotional wellness awareness", "Family engagement activities"]
+      "activities": [
+        "Parenting workshops",
+        "Family wellness programs",
+        "Women empowerment",
+        "Senior citizen support",
+        "Personal development",
+        "Emotional wellness awareness",
+        "Family engagement activities"
+      ]
     },
     {
       "id": 4,
       "name": "Spiritual & Values Initiatives",
       "lead": "Mr. Kenvas Thapa & Team",
       "description": "Create spaces for reflection, wellbeing and values-based learning.",
-      "activities": ["Spiritual education", "Meditation and mindfulness", "Kirtan and devotional music", "Values-based education", "Cultural events", "Spiritual retreats", "Yoga and wellness", "Hospitality and event coordination"]
+      "activities": [
+        "Spiritual education",
+        "Meditation and mindfulness",
+        "Kirtan and devotional music",
+        "Values-based education",
+        "Cultural events",
+        "Spiritual retreats",
+        "Yoga and wellness",
+        "Hospitality and event coordination"
+      ]
     },
     {
       "id": 5,
       "name": "Fundraising & Partnerships",
       "lead": "Ms. Rama Budhathoki and Dr. Deo Pun & Team",
       "description": "Build relationships and resources that sustain community programs.",
-      "activities": ["Fundraising campaigns", "Donor outreach", "Corporate sponsorships", "Grant writing", "Charity events", "Business partnerships", "Nonprofit partnerships", "Online fundraising"]
+      "activities": [
+        "Fundraising campaigns",
+        "Donor outreach",
+        "Corporate sponsorships",
+        "Grant writing",
+        "Charity events",
+        "Business partnerships",
+        "Nonprofit partnerships",
+        "Online fundraising"
+      ]
     },
     {
       "id": 6,
       "name": "Finance & Administration",
       "lead": "Mr. Sangam Aryal and Ms. Manjari Pun",
       "description": "Keep the foundation organized through sound finance and administration.",
-      "activities": ["Accounting", "Bookkeeping", "Budget preparation", "Expense tracking", "Donation records", "Financial reporting", "Administrative support", "Compliance support", "Data entry"]
+      "activities": [
+        "Accounting",
+        "Bookkeeping",
+        "Budget preparation",
+        "Expense tracking",
+        "Donation records",
+        "Financial reporting",
+        "Administrative support",
+        "Compliance support",
+        "Data entry"
+      ]
     },
     {
       "id": 7,
       "name": "Social Media & Communications",
       "lead": "Mr. Sangam Aryal and Ms. Supriya Rana",
       "description": "Tell the foundation’s story through digital content and creative media.",
-      "activities": ["Social media management", "Graphic design", "Photography", "Videography", "Video editing", "Content writing", "Website management", "Digital marketing", "AI-assisted content creation"]
+      "activities": [
+        "Social media management",
+        "Graphic design",
+        "Photography",
+        "Videography",
+        "Video editing",
+        "Content writing",
+        "Website management",
+        "Digital marketing",
+        "AI-assisted content creation"
+      ]
     },
     {
       "id": 8,
       "name": "Monitoring, Evaluation & Impact",
       "lead": "To be assigned",
       "description": "Measure program outcomes and help teams improve their work.",
-      "activities": ["Program evaluation", "Survey development", "Data collection", "Data analysis", "Research", "Impact measurement", "Annual reporting", "Quality improvement"]
+      "activities": [
+        "Program evaluation",
+        "Survey development",
+        "Data collection",
+        "Data analysis",
+        "Research",
+        "Impact measurement",
+        "Annual reporting",
+        "Quality improvement"
+      ]
     },
     {
       "id": 9,
       "name": "Volunteer Engagement & Community Relations",
       "lead": "To be assigned",
       "description": "Welcome volunteers and build lasting community relationships.",
-      "activities": ["Volunteer recruitment", "Volunteer onboarding", "Scheduling", "Team coordination", "Community networking", "Volunteer appreciation", "Member engagement", "Community event coordination"]
+      "activities": [
+        "Volunteer recruitment",
+        "Volunteer onboarding",
+        "Scheduling",
+        "Team coordination",
+        "Community networking",
+        "Volunteer appreciation",
+        "Member engagement",
+        "Community event coordination"
+      ]
     },
     {
       "id": 10,
       "name": "Communications & Documentation",
       "lead": "To be assigned",
       "description": "Keep the foundation’s work documented and accessible.",
-      "activities": ["Meeting minutes", "Official correspondence", "Newsletters", "Event documentation", "Annual reports", "Proposal preparation", "Document management", "Translation and proofreading"]
+      "activities": [
+        "Meeting minutes",
+        "Official correspondence",
+        "Newsletters",
+        "Event documentation",
+        "Annual reports",
+        "Proposal preparation",
+        "Document management",
+        "Translation and proofreading"
+      ]
     }
   ],
-
-  "boardRoles": ["President & Chairperson", "Vice President", "Secretary", "Treasurer"],
-
+  "boardRoles": [
+    "President & Chairperson",
+    "Vice President",
+    "Secretary",
+    "Treasurer"
+  ],
   "whyVolunteer": [
-    { "title": "Help your community", "body": "Support families, mentor young people, or help at community events." },
-    { "title": "Build skills for your future", "body": "Gain hands-on experience you can bring to your résumé and interviews." },
-    { "title": "Get recognition for your service", "body": "Ask your team lead about verified hours, certificates, or references." }
+    {
+      "title": "Help your community",
+      "body": "Support families, mentor young people, or help at community events."
+    },
+    {
+      "title": "Build skills for your future",
+      "body": "Gain hands-on experience you can bring to your résumé and interviews."
+    },
+    {
+      "title": "Get recognition for your service",
+      "body": "Ask your team lead about verified hours, certificates, or references."
+    }
   ],
-
   "gallery": [
-    { "src": "/images/events/relief-handover.webp", "alt": "Nepal Flood Relief Fund handover ceremony at the Consulate General of Nepal, Dallas" },
-    { "src": "/images/events/flood-relief.webp", "alt": "Volunteers at an outdoor Nepal flood relief fundraiser" },
-    { "src": "/images/events/relief-fundraiser.webp", "alt": "Nepal relief fundraising event for Krishna Janmashtami at ISKCON Dallas" },
-    { "src": "/images/events/donation-ceremony.webp", "alt": "A group presents a ceremonial donation check for Nepal relief on a decorated stage" },
-    { "src": "/images/events/community-seva.webp", "alt": "Volunteers prepare food donations and school supplies" }
+    {
+      "src": "/images/events/relief-handover.webp",
+      "alt": "Nepal Flood Relief Fund handover ceremony at the Consulate General of Nepal, Dallas"
+    },
+    {
+      "src": "/images/events/flood-relief.webp",
+      "alt": "Volunteers at an outdoor Nepal flood relief fundraiser"
+    },
+    {
+      "src": "/images/events/relief-fundraiser.webp",
+      "alt": "Nepal relief fundraising event for Krishna Janmashtami at ISKCON Dallas"
+    },
+    {
+      "src": "/images/events/donation-ceremony.webp",
+      "alt": "A group presents a ceremonial donation check for Nepal relief on a decorated stage"
+    },
+    {
+      "src": "/images/events/community-seva.webp",
+      "alt": "Volunteers prepare food donations and school supplies"
+    }
   ],
-
   "testimonials": [
     {
-      "quote": "PLACEHOLDER: Serving with HOLD gave me a family. Every drive, every kirtan, every relief event reminds me why seva matters.",
-      "name": "Volunteer name",
-      "role": "Community Outreach volunteer"
+      "quote": "When a child finds a mentor, they find a little more courage. At HOLD we teach, we learn and we grow together, and that is what seva means to me.",
+      "name": "Ms. Nisha Poudel Aryal",
+      "role": "Lead, Education & Youth Development",
+      "approved": true
     }
   ],
-
   "givingImpact": [
-    { "amount": 25, "label": "PLACEHOLDER: school supplies for one child" },
-    { "amount": 50, "label": "PLACEHOLDER: a food box for a family" },
-    { "amount": 100, "label": "PLACEHOLDER: a youth mentorship workshop" },
-    { "amount": 250, "label": "PLACEHOLDER: disaster relief for a family in need" }
+    {
+      "amount": 25,
+      "label": "PLACEHOLDER: school supplies for one child"
+    },
+    {
+      "amount": 50,
+      "label": "PLACEHOLDER: a food box for a family"
+    },
+    {
+      "amount": 100,
+      "label": "PLACEHOLDER: a youth mentorship workshop"
+    },
+    {
+      "amount": 250,
+      "label": "PLACEHOLDER: disaster relief for a family in need"
+    }
   ],
-
   "images": {
     "hero": "/images/events/flood-relief.webp",
     "heroAlt": "HOLD Foundation volunteers at an outdoor Nepal flood relief fundraiser",
