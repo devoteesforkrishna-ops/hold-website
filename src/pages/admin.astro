@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Admin from '../components/admin/Admin.tsx';
+---
+
+<BaseLayout title="Volunteer admin" description="HOLD Foundation volunteer administration." noindex>
+  <section class="bg-canvas py-10 sm:py-14">
+    <div class="container-page max-w-7xl">
+      <Admin client:only="react">
+        <div slot="fallback" class="card p-10 text-center text-muted" role="status">Loading the admin area…</div>
+      </Admin>
+      <noscript><p class="card p-6">The admin area needs JavaScript.</p></noscript>
+    </div>
+  </section>
+</BaseLayout>

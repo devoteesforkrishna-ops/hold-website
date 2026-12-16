@@ -7,9 +7,11 @@ import { org, cleanPath } from '../lib/data';
 interface Props {
   title?: string;
   description?: string;
+  /** Keep the page out of search engines (admin pages). */
+  noindex?: boolean;
 }
 
-const { title, description = org.mission } = Astro.props;
+const { title, description = org.mission, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} | ${org.name}` : `${org.name} — ${org.mission}`;
 const canonical = new URL(cleanPath(Astro.url.pathname), Astro.site);
 ---
@@ -25,6 +27,7 @@ const canonical = new URL(cleanPath(Astro.url.pathname), Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
