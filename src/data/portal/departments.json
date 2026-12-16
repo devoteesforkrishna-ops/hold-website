@@ -1,0 +1,182 @@
+[
+  {
+    "id": 1,
+    "name": "Community Outreach & Service",
+    "lead": "Mr. Prabhu Acharya and Mr. Rajit Parajuli & Team.",
+    "description": "Support neighbors through practical service and humanitarian outreach.",
+    "activities": [
+      "Food and clothing donation drives",
+      "Community service projects",
+      "Disaster relief",
+      "Humanitarian assistance",
+      "Community health and wellness",
+      "Supporting underserved families",
+      "Event logistics"
+    ],
+    "active": true,
+    "display_order": 1
+  },
+  {
+    "id": 2,
+    "name": "Education & Youth Development",
+    "lead": "Ms. Nisha Poudel Aryal & Team.",
+    "description": "Help young people grow through learning, mentorship and leadership.",
+    "activities": [
+      "Youth mentorship",
+      "Academic tutoring",
+      "Leadership development",
+      "Career guidance",
+      "Scholarship programs",
+      "Language and cultural education",
+      "Children's educational activities",
+      "Life skills workshops"
+    ],
+    "active": true,
+    "display_order": 2
+  },
+  {
+    "id": 3,
+    "name": "Family & Human Development",
+    "lead": "Ms. Mana Krishna Adhikari and Ms. Suiktiti Adhikari.",
+    "description": "Support the wellbeing and development of individuals and families.",
+    "activities": [
+      "Parenting workshops",
+      "Family wellness programs",
+      "Women empowerment",
+      "Senior citizen support",
+      "Personal development",
+      "Emotional wellness awareness",
+      "Family engagement activities"
+    ],
+    "active": true,
+    "display_order": 3
+  },
+  {
+    "id": 4,
+    "name": "Spiritual & Values Initiatives",
+    "lead": "Mr. Kenvas Thapa & Team.",
+    "description": "Create spaces for reflection, wellbeing and values-based learning.",
+    "activities": [
+      "Spiritual education",
+      "Meditation and mindfulness",
+      "Kirtan and devotional music",
+      "Values-based education",
+      "Cultural events",
+      "Spiritual retreats",
+      "Yoga and wellness",
+      "Hospitality and event coordination"
+    ],
+    "active": true,
+    "display_order": 4
+  },
+  {
+    "id": 5,
+    "name": "Fundraising & Partnerships",
+    "lead": "Ms. Rama Budhathoki and Dr. Deo Pun & Team.",
+    "description": "Build relationships and resources that sustain community programs.",
+    "activities": [
+      "Fundraising campaigns",
+      "Donor outreach",
+      "Corporate sponsorships",
+      "Grant writing",
+      "Charity events",
+      "Business partnerships",
+      "Nonprofit partnerships",
+      "Online fundraising"
+    ],
+    "active": true,
+    "display_order": 5
+  },
+  {
+    "id": 6,
+    "name": "Finance & Administration",
+    "lead": "Mr. Sangam Aryal and Ms. Manjari Pun.",
+    "description": "Keep the foundation organized through sound finance and administration.",
+    "activities": [
+      "Accounting",
+      "Bookkeeping",
+      "Budget preparation",
+      "Expense tracking",
+      "Donation records",
+      "Financial reporting",
+      "Administrative support",
+      "Compliance support",
+      "Data entry"
+    ],
+    "active": true,
+    "display_order": 6
+  },
+  {
+    "id": 7,
+    "name": "Social Media & Communications",
+    "lead": "Mr. Sangam Aryal and Ms. Supriya Rana.",
+    "description": "Tell the foundation’s story through digital content and creative media.",
+    "activities": [
+      "Social media management",
+      "Graphic design",
+      "Photography",
+      "Videography",
+      "Video editing",
+      "Content writing",
+      "Website management",
+      "Digital marketing",
+      "AI-assisted content creation"
+    ],
+    "active": true,
+    "display_order": 7
+  },
+  {
+    "id": 8,
+    "name": "Monitoring, Evaluation & Impact",
+    "lead": "To be assigned.",
+    "description": "Measure program outcomes and help teams improve their work.",
+    "activities": [
+      "Program evaluation",
+      "Survey development",
+      "Data collection",
+      "Data analysis",
+      "Research",
+      "Impact measurement",
+      "Annual reporting",
+      "Quality improvement"
+    ],
+    "active": true,
+    "display_order": 8
+  },
+  {
+    "id": 9,
+    "name": "Volunteer Engagement & Community Relations",
+    "lead": "To be assigned.",
+    "description": "Welcome volunteers and build lasting community relationships.",
+    "activities": [
+      "Volunteer recruitment",
+      "Volunteer onboarding",
+      "Scheduling",
+      "Team coordination",
+      "Community networking",
+      "Volunteer appreciation",
+      "Member engagement",
+      "Community event coordination"
+    ],
+    "active": true,
+    "display_order": 9
+  },
+  {
+    "id": 10,
+    "name": "Communications & Documentation",
+    "lead": "To be assigned.",
+    "description": "Keep the foundation’s work documented and accessible.",
+    "activities": [
+      "Meeting minutes",
+      "Official correspondence",
+      "Newsletters",
+      "Event documentation",
+      "Annual reports",
+      "Proposal preparation",
+      "Document management",
+      "Translation and proofreading"
+    ],
+    "active": true,
+    "display_order": 10
+  }
+]

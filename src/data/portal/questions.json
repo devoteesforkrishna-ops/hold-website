@@ -1,0 +1,653 @@
+[
+  {
+    "label": "Which activities are you interested in?",
+    "type": "multi",
+    "options": [
+      "Food and clothing donation drives",
+      "Community service projects",
+      "Disaster relief",
+      "Humanitarian assistance",
+      "Community health and wellness",
+      "Supporting underserved families",
+      "Event logistics"
+    ],
+    "required": false,
+    "position": 1,
+    "id": 1,
+    "department_id": 1,
+    "version": 1
+  },
+  {
+    "label": "Do you have previous community service experience?",
+    "type": "choice",
+    "options": [],
+    "required": false,
+    "position": 2,
+    "id": 2,
+    "department_id": 1,
+    "version": 1
+  },
+  {
+    "label": "Describe your relevant experience.",
+    "type": "long",
+    "options": [],
+    "required": false,
+    "position": 3,
+    "id": 3,
+    "department_id": 1,
+    "version": 1
+  },
+  {
+    "label": "Are you comfortable participating in on-site community outreach?",
+    "type": "choice",
+    "options": [],
+    "required": false,
+    "position": 4,
+    "id": 4,
+    "department_id": 1,
+    "version": 1
+  },
+  {
+    "label": "Would you be interested in coordinating a community service project?",
+    "type": "choice",
+    "options": [],
+    "required": false,
+    "position": 5,
+    "id": 5,
+    "department_id": 1,
+    "version": 1
+  },
+  {
+    "label": "What community initiatives would you recommend?",
+    "type": "long",
+    "options": [],
+    "required": false,
+    "position": 6,
+    "id": 6,
+    "department_id": 1,
+    "version": 1
+  },
+  {
+    "label": "Which educational activities are you interested in?",
+    "type": "multi",
+    "options": [
+      "Youth mentorship",
+      "Academic tutoring",
+      "Leadership development",
+      "Career guidance",
+      "Scholarship programs",
+      "Language and cultural education",
+      "Children's educational activities",
+      "Life skills workshops"
+    ],
+    "required": false,
+    "position": 1,
+    "id": 7,
+    "department_id": 2,
+    "version": 1
+  },
+  {
+    "label": "Which age groups would you prefer to work with?",
+    "type": "multi",
+    "options": [
+      "Ages 3–5",
+      "Ages 6–12",
+      "Ages 13–17",
+      "Ages 18+"
+    ],
+    "required": false,
+    "position": 2,
+    "id": 8,
+    "department_id": 2,
+    "version": 1
+  },
+  {
+    "label": "What subjects or skills can you teach?",
+    "type": "long",
+    "options": [],
+    "required": false,
+    "position": 3,
+    "id": 9,
+    "department_id": 2,
+    "version": 1
+  },
+  {
+    "label": "Do you have teaching or mentorship experience?",
+    "type": "choice",
+    "options": [],
+    "required": false,
+    "position": 4,
+    "id": 10,
+    "department_id": 2,
+    "version": 1
+  },
+  {
+    "label": "Are you comfortable leading workshops?",
+    "type": "choice",
+    "options": [],
+    "required": false,
+    "position": 5,
+    "id": 11,
+    "department_id": 2,
+    "version": 1
+  },
+  {
+    "label": "Are you willing to complete background screening and child-safety training if required?",
+    "type": "choice",
+    "options": [],
+    "required": false,
+    "position": 6,
+    "id": 12,
+    "department_id": 2,
+    "version": 1
+  },
+  {
+    "label": "What educational programs would you recommend?",
+    "type": "long",
+    "options": [],
+    "required": false,
+    "position": 7,
+    "id": 13,
+    "department_id": 2,
+    "version": 1
+  },
+  {
+    "label": "Which activities are you interested in?",
+    "type": "multi",
+    "options": [
+      "Parenting workshops",
+      "Family wellness programs",
+      "Women empowerment",
+      "Senior citizen support",
+      "Personal development",
+      "Emotional wellness awareness",
+      "Family engagement activities"
+    ],
+    "required": false,
+    "position": 1,
+    "id": 14,
+    "department_id": 3,
+    "version": 1
+  },
+  {
+    "label": "Do you have experience in healthcare, social work, counseling, education or family support?",
+    "type": "choice",
+    "options": [],
+    "required": false,
+    "position": 2,
+    "id": 15,
+    "department_id": 3,
+    "version": 1
+  },
+  {
+    "label": "Are you comfortable facilitating group discussions?",
+    "type": "choice",
+    "options": [],
+    "required": false,
+    "position": 3,
+    "id": 16,
+    "department_id": 3,
+    "version": 1
+  },
+  {
+    "label": "Which population would you prefer to support?",
+    "type": "long",
+    "options": [],
+    "required": false,
+    "position": 4,
+    "id": 17,
+    "department_id": 3,
+    "version": 1
+  },
+  {
+    "label": "What family development initiatives would you recommend?",
+    "type": "long",
+    "options": [],
+    "required": false,
+    "position": 5,
+    "id": 18,
+    "department_id": 3,
+    "version": 1
+  },
+  {
+    "label": "Which activities are you interested in?",
+    "type": "multi",
+    "options": [
+      "Spiritual education",
+      "Meditation and mindfulness",
+      "Kirtan and devotional music",
+      "Values-based education",
+      "Cultural events",
+      "Spiritual retreats",
+      "Yoga and wellness",
+      "Hospitality and event coordination"
+    ],
+    "required": false,
+    "position": 1,
+    "id": 19,
+    "department_id": 4,
+    "version": 1
+  },
+  {
+    "label": "Do you have experience organizing spiritual or values-based programs?",
+    "type": "choice",
+    "options": [],
+    "required": false,
+    "position": 2,
+    "id": 20,
+    "department_id": 4,
+    "version": 1
+  },
+  {
+    "label": "Can you teach, speak, sing or play a musical instrument?",
+    "type": "choice",
+    "options": [],
+    "required": false,
+    "position": 3,
+    "id": 21,
+    "department_id": 4,
+    "version": 1
+  },
+  {
+    "label": "Would you be interested in leading regular sessions?",
+    "type": "choice",
+    "options": [],
+    "required": false,
+    "position": 4,
+    "id": 22,
+    "department_id": 4,
+    "version": 1
+  },
+  {
+    "label": "What spiritual or values-based initiatives would you recommend?",
+    "type": "long",
+    "options": [],
+    "required": false,
+    "position": 5,
+    "id": 23,
+    "department_id": 4,
+    "version": 1
+  },
+  {
+    "label": "Which fundraising activities are you interested in?",
+    "type": "multi",
+    "options": [
+      "Fundraising campaigns",
+      "Donor outreach",
+      "Corporate sponsorships",
+      "Grant writing",
+      "Charity events",
+      "Business partnerships",
+      "Nonprofit partnerships",
+      "Online fundraising"
+    ],
+    "required": false,
+    "position": 1,
+    "id": 24,
+    "department_id": 5,
+    "version": 1
+  },
+  {
+    "label": "Do you have fundraising, sales or business development experience?",
+    "type": "choice",
+    "options": [],
+    "required": false,
+    "position": 2,
+    "id": 25,
+    "department_id": 5,
+    "version": 1
+  },
+  {
+    "label": "Are you comfortable approaching potential sponsors?",
+    "type": "choice",
+    "options": [],
+    "required": false,
+    "position": 3,
+    "id": 26,
+    "department_id": 5,
+    "version": 1
+  },
+  {
+    "label": "Do you have experience with grant writing?",
+    "type": "choice",
+    "options": [],
+    "required": false,
+    "position": 4,
+    "id": 27,
+    "department_id": 5,
+    "version": 1
+  },
+  {
+    "label": "Can you help establish organizational partnerships?",
+    "type": "choice",
+    "options": [],
+    "required": false,
+    "position": 5,
+    "id": 28,
+    "department_id": 5,
+    "version": 1
+  },
+  {
+    "label": "What fundraising initiatives would you recommend?",
+    "type": "long",
+    "options": [],
+    "required": false,
+    "position": 6,
+    "id": 29,
+    "department_id": 5,
+    "version": 1
+  },
+  {
+    "label": "Which administrative activities are you interested in?",
+    "type": "multi",
+    "options": [
+      "Accounting",
+      "Bookkeeping",
+      "Budget preparation",
+      "Expense tracking",
+      "Donation records",
+      "Financial reporting",
+      "Administrative support",
+      "Compliance support",
+      "Data entry"
+    ],
+    "required": false,
+    "position": 1,
+    "id": 30,
+    "department_id": 6,
+    "version": 1
+  },
+  {
+    "label": "Do you have finance, accounting or administrative experience?",
+    "type": "choice",
+    "options": [],
+    "required": false,
+    "position": 2,
+    "id": 31,
+    "department_id": 6,
+    "version": 1
+  },
+  {
+    "label": "Which tools are you familiar with?",
+    "type": "multi",
+    "options": [
+      "Microsoft Excel",
+      "Google Sheets",
+      "QuickBooks",
+      "Google Workspace",
+      "Other"
+    ],
+    "required": false,
+    "position": 3,
+    "id": 32,
+    "department_id": 6,
+    "version": 1
+  },
+  {
+    "label": "Are you willing to follow confidentiality requirements?",
+    "type": "choice",
+    "options": [],
+    "required": false,
+    "position": 4,
+    "id": 33,
+    "department_id": 6,
+    "version": 1
+  },
+  {
+    "label": "Are you available to assist with monthly reporting?",
+    "type": "choice",
+    "options": [],
+    "required": false,
+    "position": 5,
+    "id": 34,
+    "department_id": 6,
+    "version": 1
+  },
+  {
+    "label": "Which activities are you interested in?",
+    "type": "multi",
+    "options": [
+      "Social media management",
+      "Graphic design",
+      "Photography",
+      "Videography",
+      "Video editing",
+      "Content writing",
+      "Website management",
+      "Digital marketing",
+      "AI-assisted content creation"
+    ],
+    "required": false,
+    "position": 1,
+    "id": 35,
+    "department_id": 7,
+    "version": 1
+  },
+  {
+    "label": "Which platforms and tools are you familiar with?",
+    "type": "multi",
+    "options": [
+      "Facebook",
+      "Instagram",
+      "YouTube",
+      "TikTok",
+      "Canva",
+      "Photoshop",
+      "CapCut",
+      "Adobe Premiere",
+      "Other"
+    ],
+    "required": false,
+    "position": 2,
+    "id": 36,
+    "department_id": 7,
+    "version": 1
+  },
+  {
+    "label": "Are you comfortable creating regular content?",
+    "type": "choice",
+    "options": [],
+    "required": false,
+    "position": 3,
+    "id": 37,
+    "department_id": 7,
+    "version": 1
+  },
+  {
+    "label": "Provide an optional portfolio URL.",
+    "type": "url",
+    "options": [],
+    "required": false,
+    "position": 4,
+    "id": 38,
+    "department_id": 7,
+    "version": 1
+  },
+  {
+    "label": "What ideas do you have to increase HOLD Foundation's public awareness?",
+    "type": "long",
+    "options": [],
+    "required": false,
+    "position": 5,
+    "id": 39,
+    "department_id": 7,
+    "version": 1
+  },
+  {
+    "label": "Which activities are you interested in?",
+    "type": "multi",
+    "options": [
+      "Program evaluation",
+      "Survey development",
+      "Data collection",
+      "Data analysis",
+      "Research",
+      "Impact measurement",
+      "Annual reporting",
+      "Quality improvement"
+    ],
+    "required": false,
+    "position": 1,
+    "id": 40,
+    "department_id": 8,
+    "version": 1
+  },
+  {
+    "label": "Do you have experience in research or data analysis?",
+    "type": "choice",
+    "options": [],
+    "required": false,
+    "position": 2,
+    "id": 41,
+    "department_id": 8,
+    "version": 1
+  },
+  {
+    "label": "Which data analysis tools are you familiar with?",
+    "type": "long",
+    "options": [],
+    "required": false,
+    "position": 3,
+    "id": 42,
+    "department_id": 8,
+    "version": 1
+  },
+  {
+    "label": "Are you interested in developing program success metrics?",
+    "type": "choice",
+    "options": [],
+    "required": false,
+    "position": 4,
+    "id": 43,
+    "department_id": 8,
+    "version": 1
+  },
+  {
+    "label": "Would you be interested in leading this department?",
+    "type": "choice",
+    "options": [],
+    "required": false,
+    "position": 5,
+    "id": 44,
+    "department_id": 8,
+    "version": 1
+  },
+  {
+    "label": "Which activities are you interested in?",
+    "type": "multi",
+    "options": [
+      "Volunteer recruitment",
+      "Volunteer onboarding",
+      "Scheduling",
+      "Team coordination",
+      "Community networking",
+      "Volunteer appreciation",
+      "Member engagement",
+      "Community event coordination"
+    ],
+    "required": false,
+    "position": 1,
+    "id": 45,
+    "department_id": 9,
+    "version": 1
+  },
+  {
+    "label": "Do you have experience managing volunteers or coordinating teams?",
+    "type": "choice",
+    "options": [],
+    "required": false,
+    "position": 2,
+    "id": 46,
+    "department_id": 9,
+    "version": 1
+  },
+  {
+    "label": "Are you comfortable communicating regularly with volunteers?",
+    "type": "choice",
+    "options": [],
+    "required": false,
+    "position": 3,
+    "id": 47,
+    "department_id": 9,
+    "version": 1
+  },
+  {
+    "label": "Can you help organize orientation and training?",
+    "type": "choice",
+    "options": [],
+    "required": false,
+    "position": 4,
+    "id": 48,
+    "department_id": 9,
+    "version": 1
+  },
+  {
+    "label": "Would you be interested in leading this department?",
+    "type": "choice",
+    "options": [],
+    "required": false,
+    "position": 5,
+    "id": 49,
+    "department_id": 9,
+    "version": 1
+  },
+  {
+    "label": "Which activities are you interested in?",
+    "type": "multi",
+    "options": [
+      "Meeting minutes",
+      "Official correspondence",
+      "Newsletters",
+      "Event documentation",
+      "Annual reports",
+      "Proposal preparation",
+      "Document management",
+      "Translation and proofreading"
+    ],
+    "required": false,
+    "position": 1,
+    "id": 50,
+    "department_id": 10,
+    "version": 1
+  },
+  {
+    "label": "Do you have professional writing or documentation experience?",
+    "type": "choice",
+    "options": [],
+    "required": false,
+    "position": 2,
+    "id": 51,
+    "department_id": 10,
+    "version": 1
+  },
+  {
+    "label": "Which languages can you read and write proficiently?",
+    "type": "long",
+    "options": [],
+    "required": false,
+    "position": 3,
+    "id": 52,
+    "department_id": 10,
+    "version": 1
+  },
+  {
+    "label": "Are you comfortable preparing official documents and meeting minutes?",
+    "type": "choice",
+    "options": [],
+    "required": false,
+    "position": 4,
+    "id": 53,
+    "department_id": 10,
+    "version": 1
+  },
+  {
+    "label": "Would you be interested in leading this department?",
+    "type": "choice",
+    "options": [],
+    "required": false,
+    "position": 5,
+    "id": 54,
+    "department_id": 10,
+    "version": 1
+  }
+]

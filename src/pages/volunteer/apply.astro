@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Registration from '../../components/volunteer/Registration.tsx';
+---
+
+<BaseLayout title="Volunteer application" description="Apply to volunteer with HOLD Foundation or to serve as a board officer.">
+  <section class="section bg-canvas pt-14 sm:pt-20" aria-labelledby="apply-title">
+    <div class="container-page max-w-4xl">
+      <p class="eyebrow">Love · Devotion · Service</p>
+      <h1 id="apply-title" class="mt-3 text-4xl font-semibold sm:text-5xl">Become a volunteer</h1>
+      <p class="mt-4 max-w-2xl text-lg text-muted">
+        It takes about 10 minutes. Choose the departments that speak to you, or apply for a board officer role.
+      </p>
+
+      <div class="mt-10">
+        <Registration client:only="react">
+          <div slot="fallback" class="card p-10 text-center text-muted" role="status">Loading the application form…</div>
+        </Registration>
+      </div>
+
+      <noscript>
+        <p class="card mt-6 p-6">
+          The application form needs JavaScript. You can also email us at
+          <a class="font-semibold text-accent-700" href="mailto:holdfoundation.dnd@gmail.com">holdfoundation.dnd@gmail.com</a>.
+        </p>
+      </noscript>
+    </div>
+  </section>
+</BaseLayout>

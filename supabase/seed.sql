@@ -1,0 +1,1 @@
+-- The production-safe department catalog is installed by the migrations.

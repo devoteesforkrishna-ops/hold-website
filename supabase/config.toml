@@ -1,0 +1,5 @@
+project_id = "hold-foundation-volunteer"
+[auth]
+enable_signup = false
+[functions.submit]
+verify_jwt = false
