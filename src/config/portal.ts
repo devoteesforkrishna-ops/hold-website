@@ -10,11 +10,11 @@ export const portalConfig = {
   // The `submit` function accepts applications from exactly one web address: its APP_ORIGIN secret.
   liveOrigin: 'https://holdfoundation.org',
 
-  // To go live, these must be set for holdfoundation.org:
+  // Live. These must stay set for holdfoundation.org:
   //   Supabase Edge Function secrets: APP_ORIGIN=https://holdfoundation.org, TURNSTILE_HOSTNAME=holdfoundation.org
   //   Cloudflare Turnstile widget hostnames: add holdfoundation.org
-  // While false, "Join this team" links use the old portal and this form shows a paused notice.
-  live: false,
+  // Set to false to pause: "Join this team" links go back to the old portal and this form shows a paused notice.
+  live: true,
 
   oldPortal: 'https://hold-foundation-volunteer.pages.dev',
 };
