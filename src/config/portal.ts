@@ -5,16 +5,16 @@
 export const portalConfig = {
   supabaseUrl: 'https://vlzjleozuxszdcaerqgd.supabase.co',
   publishableKey: 'sb_publishable_k1Oo26bYecax_N1IiEYkvw_V8vxeMzA',
-  turnstileSiteKey: '0x4AAAAAAGdwrgsTdNL8vKhh',
+  turnstileSiteKey: '0x4AAAAAAGzUeMA4IG1bzfjv',
 
   // The `submit` function accepts applications from exactly one web address: its APP_ORIGIN secret.
   liveOrigin: 'https://holdfoundation.org',
 
-  // Switch to true once these are changed for holdfoundation.org:
+  // Live since 2026-12-16. These must stay set for holdfoundation.org:
   //   Supabase Edge Function secrets: APP_ORIGIN=https://holdfoundation.org, TURNSTILE_HOSTNAME=holdfoundation.org
   //   Cloudflare Turnstile widget hostnames: add holdfoundation.org
-  // While false, the form is a preview (Submit is off) and "Join this team" links use the old portal.
-  live: false,
+  // Set to false to pause applications (Submit turns off and a notice appears).
+  live: true,
 
   oldPortal: 'https://hold-foundation-volunteer.pages.dev',
 };

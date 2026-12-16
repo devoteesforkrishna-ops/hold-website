@@ -18,6 +18,10 @@ const canonical = new URL(cleanPath(Astro.url.pathname), Astro.site);
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <!-- One address for the whole site: the volunteer form only submits from holdfoundation.org -->
+    <script is:inline>
+      if (location.hostname === 'www.holdfoundation.org') location.replace('https://holdfoundation.org' + location.pathname + location.search + location.hash);
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />

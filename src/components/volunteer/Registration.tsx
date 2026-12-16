@@ -427,11 +427,11 @@ export default function Registration() {
     <div>
       {!canSubmit && !loading && (
         <div className="mb-6 rounded-2xl border-2 border-dashed border-gold-600 bg-gold-100 px-5 py-4 text-base text-ink" role="status">
-          {!portalConfig.live || !onLiveSite ? (
+          {portalConfig.live && !onLiveSite ? (
             <>
-              <strong>Preview.</strong> You can try every step, but this form isn&rsquo;t accepting applications yet.{' '}
-              <a className="font-semibold text-accent-700 underline underline-offset-4" href={`${portalConfig.oldPortal}/register${window.location.search}`}>
-                Apply on our current volunteer portal
+              <strong>Test copy.</strong> You can try every step, but applications only go through on{' '}
+              <a className="font-semibold text-accent-700 underline underline-offset-4" href={`${portalConfig.liveOrigin}/volunteer/apply${window.location.search}`}>
+                holdfoundation.org
               </a>
               .
             </>
