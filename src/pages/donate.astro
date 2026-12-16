@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { givingImpact, programPercent, org, projects } from '../lib/data';
+
+const { zelle } = org;
+const mailto = (subject: string) => `mailto:${org.email}?subject=${encodeURIComponent(subject)}`;
+---
+
+<BaseLayout title="Donate" description={`Give to ${org.longName} with Zelle. ${programPercent}% of every dollar goes directly to programs.`}>
+  <section class="section bg-canvas" aria-labelledby="donate-title">
+    <div class="container-page grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-20">
+      <div>
+        <p class="eyebrow">Donate</p>
+        <h1 id="donate-title" class="mt-3 text-5xl font-semibold sm:text-6xl">Your gift changes a life this week</h1>
+        <p class="mt-6 text-xl text-muted">
+          <strong class="text-ink">{programPercent}%</strong> of every dollar goes straight to programs: relief, education, family and spiritual
+          programs run by our volunteers.
+        </p>
+
+        <h2 class="mt-12 font-sans text-lg font-semibold">What your gift can do</h2>
+        <ul class="mt-4 space-y-3">
+          {
+            givingImpact.map((g) => (
+              <li class="card flex items-center gap-4 p-5">
+                <span class="inline-flex min-w-16 justify-center rounded-full bg-accent-50 px-3 py-1 font-semibold text-accent-800">${g.amount}</span>
+                <span class="text-base text-muted">{g.label}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <p class="mt-8 text-base text-muted">{org.longName} is a nonprofit corporation. {org.registration}.</p>
+      </div>
+
+      <div class="card p-6 sm:p-10">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center rounded-full bg-[#6d1ed4] px-3.5 py-1 text-sm font-bold tracking-wide text-white">Zelle</span>
+          <h2 class="text-3xl font-semibold">Give with Zelle</h2>
+        </div>
+        <p class="mt-3 text-base text-muted">Zelle doesn’t charge fees, so your whole gift reaches the community.</p>
+
+        <ol class="mt-8 space-y-6">
+          <li class="flex gap-4">
+            <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent-700 font-semibold text-white" aria-hidden="true">1</span>
+            <div>
+              <h3 class="font-sans text-lg font-semibold">Open your banking app</h3>
+              <p class="text-base text-muted">Choose <strong class="text-ink">Send money with Zelle</strong>.</p>
+            </div>
+          </li>
+
+          <li class="flex gap-4">
+            <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent-700 font-semibold text-white" aria-hidden="true">2</span>
+            <div class="min-w-0 flex-1">
+              <h3 class="font-sans text-lg font-semibold">Send to</h3>
+              {
+                zelle.recipient ? (
+                  <div class="mt-2 flex flex-wrap items-center gap-3 rounded-2xl bg-accent-50 px-4 py-3">
+                    <span id="zelle-recipient" class="text-lg font-semibold break-all text-accent-800">
+                      {zelle.recipient}
+                    </span>
+                    <button
+                      type="button"
+                      class="btn btn-outline min-h-10 px-4 py-1.5 text-sm"
+                      data-copy={zelle.recipient}
+                      aria-describedby="copy-status"
+                    >
+                      Copy
+                    </button>
+                    <span id="copy-status" class="text-sm text-muted" role="status" />
+                  </div>
+                ) : (
+                  <p class="text-base text-muted">
+                    <a class="font-semibold text-accent-700 underline-offset-4 hover:underline" href={mailto('Zelle donation details')}>
+                      Email us
+                    </a>{' '}
+                    and we’ll send you our Zelle details.
+                  </p>
+                )
+              }
+            </div>
+          </li>
+
+          <li class="flex gap-4">
+            <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent-700 font-semibold text-white" aria-hidden="true">3</span>
+            <div>
+              <h3 class="font-sans text-lg font-semibold">Check the name</h3>
+              <p class="text-base text-muted">
+                Your bank should show <strong class="text-ink">{zelle.recipientName}</strong> before you confirm. Zelle payments can’t be cancelled
+                once sent, so please double-check.
+              </p>
+            </div>
+          </li>
+
+          <li class="flex gap-4">
+            <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent-700 font-semibold text-white" aria-hidden="true">4</span>
+            <div>
+              <h3 class="font-sans text-lg font-semibold">Add a memo (optional)</h3>
+              <p class="text-base text-muted">
+                Write a project name, like <em>{projects[0].title}</em>, to direct your gift. Otherwise it goes where it’s needed most.
+              </p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="mt-8 rounded-2xl border border-line p-5 text-base text-muted">
+          <p>
+            <strong class="text-ink">Want a receipt?</strong>
+            <a class="font-semibold text-accent-700 underline-offset-4 hover:underline" href={mailto('Donation receipt request')}>Email us</a> with
+            your name, the amount and the date you sent it.
+          </p>
+          <p class="mt-3">
+            <strong class="text-ink">Give monthly:</strong> many banking apps let you schedule a recurring Zelle payment.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="other-ways-title">
+    <div class="container-page">
+      <h2 id="other-ways-title" class="text-4xl font-semibold">Other ways to give</h2>
+      <ul class="mt-10 grid gap-6 md:grid-cols-2">
+        <li class="card p-8">
+          <h3 class="text-2xl font-semibold">By check</h3>
+          <p class="mt-3 text-base text-muted">
+            Make checks payable to {org.longName}.
+            <a class="font-semibold text-accent-700 underline-offset-4 hover:underline" href={mailto('Mailing address for a check')}>Email us</a> for
+            our mailing address.
+          </p>
+        </li>
+        <li class="card p-8">
+          <h3 class="text-2xl font-semibold">Give your time</h3>
+          <p class="mt-3 text-base text-muted">
+            Join one of our ten volunteer teams.
+            <a class="font-semibold text-accent-700 underline-offset-4 hover:underline" href="/volunteer">Find your place to serve</a>.
+          </p>
+        </li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const status = document.getElementById('copy-status');
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+        if (status) status.textContent = 'Copied';
+      } catch {
+        if (status) status.textContent = 'Select and copy it manually';
+      }
+    });
+  });
+</script>

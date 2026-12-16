@@ -1,0 +1,174 @@
+---
+import { categories, totalSpent, fiscalYear, usd, usdCompact } from '../lib/data';
+
+// Geometry: every circle uses pathLength=100, so dash values are percentages.
+const R = 80;
+const STROKE = 34;
+const GAP = 0.5; // ≈2px surface gap between segments
+
+let cursor = 0;
+const segments = categories.map((c) => {
+  const pct = (c.amount / totalSpent) * 100;
+  const seg = {
+    ...c,
+    pct,
+    pctLabel: `${pct.toFixed(1).replace(/\.0$/, '')}%`,
+    dash: Math.max(0, pct - GAP),
+    offset: -cursor,
+  };
+  cursor += pct;
+  return seg;
+});
+
+const summary = segments.map((s) => `${s.name} ${s.pctLabel}`).join(', ');
+---
+
+<div class="donut grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16" data-donut>
+  <figure class="relative mx-auto w-full max-w-sm">
+    <svg viewBox="0 0 220 220" class="w-full -rotate-90" role="img" aria-label={`Spending by category in fiscal year ${fiscalYear}: ${summary}.`}>
+      <circle cx="110" cy="110" r={R} fill="none" stroke="#f5f5f4" stroke-width={STROKE}></circle>
+      {
+        segments.map((s) => (
+          <circle
+            class="donut-seg"
+            data-id={s.id}
+            cx="110"
+            cy="110"
+            r={R}
+            fill="none"
+            stroke={s.color}
+            stroke-width={STROKE}
+            pathLength="100"
+            stroke-dasharray={`${s.dash} ${100 - s.dash}`}
+            stroke-dashoffset={s.offset}
+            data-dash={s.dash}
+          />
+        ))
+      }
+    </svg>
+
+    <!-- Center readout: shows the total, or the hovered/focused category -->
+    <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-16 text-center" aria-hidden="true">
+      <p class="text-sm font-medium text-muted" data-center-label>Total spent, FY{fiscalYear}</p>
+      <p class="font-display text-3xl font-semibold text-ink sm:text-4xl" data-center-value>{usdCompact(totalSpent)}</p>
+      <p class="text-sm font-medium text-muted" data-center-sub>&nbsp;</p>
+    </div>
+    <figcaption class="sr-only">Donut chart. The table that follows lists every category with its amount and share.</figcaption>
+  </figure>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-base">
+      <caption class="sr-only">Spending by category, fiscal year {fiscalYear}</caption>
+      <thead>
+        <tr class="border-b border-line text-sm text-muted">
+          <th scope="col" class="py-3 pr-4 font-semibold">Category</th>
+          <th scope="col" class="py-3 pr-4 text-right font-semibold">Amount</th>
+          <th scope="col" class="py-3 text-right font-semibold">Share</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          segments.map((s) => (
+            <tr
+              class="donut-row cursor-default border-b border-line/70 transition-colors hover:bg-canvas focus:bg-canvas focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-600"
+              data-id={s.id}
+              data-name={s.name}
+              data-amount={usd(s.amount)}
+              data-pct={s.pctLabel}
+              tabindex="0"
+            >
+              <th scope="row" class="py-4 pr-4 font-normal">
+                <span class="flex items-start gap-3">
+                  <span class="mt-1.5 size-3.5 shrink-0 rounded-full" style={`background:${s.color}`} aria-hidden="true" />
+                  <span>
+                    <span class="block font-semibold text-ink">{s.name}</span>
+                    <span class="block text-sm text-muted">{s.description}</span>
+                  </span>
+                </span>
+              </th>
+              <td class="py-4 pr-4 text-right font-semibold whitespace-nowrap tabular-nums">{usd(s.amount)}</td>
+              <td class="py-4 text-right whitespace-nowrap text-muted tabular-nums">{s.pctLabel}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row" class="pt-4 font-semibold">Total</th>
+          <td class="pt-4 pr-4 text-right font-bold whitespace-nowrap tabular-nums">{usd(totalSpent)}</td>
+          <td class="pt-4 text-right text-muted tabular-nums">100%</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>
+
+<style>
+  .donut-seg {
+    transition:
+      stroke-dasharray 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.2s ease;
+  }
+  .donut[data-active] .donut-seg {
+    opacity: 0.3;
+  }
+  .donut[data-active] .donut-seg.is-active {
+    opacity: 1;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-donut]').forEach((root) => {
+    const segs = [...root.querySelectorAll<SVGCircleElement>('.donut-seg')];
+    const rows = [...root.querySelectorAll<HTMLElement>('.donut-row')];
+    const label = root.querySelector<HTMLElement>('[data-center-label]')!;
+    const value = root.querySelector<HTMLElement>('[data-center-value]')!;
+    const sub = root.querySelector<HTMLElement>('[data-center-sub]')!;
+    const defaults = { label: label.textContent, value: value.textContent, sub: sub.innerHTML };
+
+    const activate = (id: string | null) => {
+      if (!id) {
+        delete root.dataset.active;
+        segs.forEach((s) => s.classList.remove('is-active'));
+        label.textContent = defaults.label;
+        value.textContent = defaults.value;
+        sub.innerHTML = defaults.sub;
+        return;
+      }
+      const row = rows.find((r) => r.dataset.id === id);
+      if (!row) return;
+      root.dataset.active = id;
+      segs.forEach((s) => s.classList.toggle('is-active', s.dataset.id === id));
+      label.textContent = row.dataset.name ?? '';
+      value.textContent = row.dataset.amount ?? '';
+      sub.textContent = `${row.dataset.pct} of spending`;
+    };
+
+    segs.forEach((s) => {
+      s.addEventListener('pointerenter', () => activate(s.dataset.id ?? null));
+      s.addEventListener('pointerleave', () => activate(null));
+    });
+    rows.forEach((r) => {
+      r.addEventListener('pointerenter', () => activate(r.dataset.id ?? null));
+      r.addEventListener('pointerleave', () => activate(null));
+      r.addEventListener('focus', () => activate(r.dataset.id ?? null));
+      r.addEventListener('blur', () => activate(null));
+    });
+
+    // Draw-in animation when the chart scrolls into view.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    segs.forEach((s) => (s.style.strokeDasharray = '0 100'));
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        segs.forEach((s) => {
+          const d = Number(s.dataset.dash);
+          s.style.strokeDasharray = `${d} ${100 - d}`;
+        });
+        io.disconnect();
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(root);
+  });
+</script>

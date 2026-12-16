@@ -1,0 +1,170 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Photo from '../components/Photo.astro';
+import CountUp from '../components/CountUp.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { org, totals, images, testimonials, featuredProjects, programPercent, inspiration, departments, whyVolunteer } from '../lib/data';
+
+const stats = [
+  { value: departments.length, format: 'number' as const, label: 'volunteer departments' },
+  { value: totals.volunteers, format: 'number' as const, suffix: '+', label: 'volunteers serving' },
+  { value: totals.raised, format: 'usdCompact' as const, label: 'raised for our community' },
+  { value: programPercent, format: 'percent' as const, label: 'goes straight to programs' },
+];
+const testimonial = testimonials[0];
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="relative isolate flex min-h-[78vh] items-end overflow-hidden sm:min-h-[85vh] sm:items-center" aria-labelledby="hero-title">
+    <Photo
+      src={images.hero}
+      alt={images.heroAlt}
+      seed="hero"
+      width={1440}
+      height={1079}
+      eager
+      class="absolute inset-0 -z-10 size-full object-cover object-[center_35%]"
+    />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/50 to-black/25 sm:bg-gradient-to-r sm:from-black/80 sm:via-black/50 sm:to-black/10"></div>
+
+    <div class="container-page py-20 sm:py-28">
+      <div class="max-w-2xl text-white">
+        <p class="text-base font-semibold tracking-wider text-gold-300 uppercase">{org.tagline}</p>
+        <h1 id="hero-title" class="mt-4 text-5xl leading-[1.05] font-semibold text-white sm:text-6xl lg:text-7xl">
+          {org.mission}
+        </h1>
+        <p class="mt-6 max-w-xl text-xl text-white/90">{org.intro}</p>
+        <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+          <a href="/donate" class="btn btn-donate min-h-14 px-9 text-lg">Donate now</a>
+          <a href="/volunteer" class="btn min-h-14 border-2 border-white/70 px-8 text-lg text-white hover:bg-white hover:text-ink">
+            Become a volunteer
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Impact stats -->
+  <section class="relative z-10 -mt-14 sm:-mt-16" aria-labelledby="impact-title">
+    <h2 id="impact-title" class="sr-only">Our impact</h2>
+    <div class="container-page">
+      <dl class="card grid grid-cols-2 divide-line lg:grid-cols-4 lg:divide-x">
+        {
+          stats.map((s) => (
+            <div class="flex flex-col-reverse gap-1 p-6 text-center sm:p-8">
+              <dt class="text-sm text-muted sm:text-base">{s.label}</dt>
+              <dd class="font-display text-3xl font-semibold text-accent-800 sm:text-5xl">
+                <CountUp value={s.value} format={s.format} suffix={s.suffix} />
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- Inspiration -->
+  <section class="section pb-0" aria-labelledby="inspiration-title">
+    <div class="container-page">
+      <figure class="mx-auto max-w-3xl text-center">
+        <p class="eyebrow">{inspiration.kicker}</p>
+        <h2 id="inspiration-title" lang="sa" class="mt-5 font-sans text-4xl leading-snug font-semibold text-accent-800 sm:text-6xl">
+          {inspiration.sanskrit}
+        </h2>
+        <blockquote cite={inspiration.url} class="mt-5">
+          <p lang="sa-Latn" class="text-lg text-muted italic">{inspiration.transliteration}</p>
+          <p class="mt-3 font-display text-2xl text-ink sm:text-3xl">“{inspiration.translation}”</p>
+        </blockquote>
+        <figcaption class="mt-4 text-base">
+          <a href={inspiration.url} class="font-semibold text-accent-700 underline-offset-4 hover:underline">{inspiration.source}</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Featured projects -->
+  <section class="section" aria-labelledby="projects-title">
+    <div class="container-page">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-2xl">
+          <p class="eyebrow">Our seva in action</p>
+          <h2 id="projects-title" class="mt-3 text-4xl font-semibold sm:text-5xl">Your gift, at work right now</h2>
+          <p class="mt-4 text-muted">From Nepal flood relief to community drives here at home, every project is run by our volunteers.</p>
+        </div>
+        <a href="/where-your-money-goes" class="shrink-0 font-semibold text-accent-700 underline-offset-4 hover:underline">
+          View all projects <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <ul class="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {
+          featuredProjects.map((p) => (
+            <li>
+              <ProjectCard project={p} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Testimonial -->
+  <section class="bg-accent-50 py-20 sm:py-28" aria-labelledby="testimonial-title">
+    <div class="container-page">
+      <h2 id="testimonial-title" class="sr-only">What our volunteers say</h2>
+      <figure class="mx-auto max-w-3xl text-center">
+        <svg aria-hidden="true" viewBox="0 0 48 48" class="mx-auto size-12 text-gold-500" fill="currentColor"
+          ><path
+            d="M14 36c-4.4 0-8-3.6-8-8 0-8.8 5.4-16 14-18l1 3c-5 1.6-8 5-8.6 9H14c4.4 0 8 3.6 8 7s-3.6 7-8 7zm22 0c-4.4 0-8-3.6-8-8 0-8.8 5.4-16 14-18l1 3c-5 1.6-8 5-8.6 9H36c4.4 0 8 3.6 8 7s-3.6 7-8 7z"
+          ></path></svg
+        >
+        <blockquote class="mt-8">
+          <p class="font-display text-2xl leading-snug font-medium text-ink sm:text-4xl">“{testimonial.quote}”</p>
+        </blockquote>
+        <figcaption class="mt-8 text-base">
+          <span class="font-semibold text-ink">{testimonial.name}</span>
+          <span class="text-muted"> · {testimonial.role}</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Why volunteer -->
+  <section class="section" aria-labelledby="why-title">
+    <div class="container-page">
+      <div class="max-w-2xl">
+        <p class="eyebrow">Volunteer</p>
+        <h2 id="why-title" class="mt-3 text-4xl font-semibold sm:text-5xl">Why volunteer with HOLD?</h2>
+      </div>
+      <ul class="mt-10 grid gap-6 md:grid-cols-3">
+        {
+          whyVolunteer.map((w) => (
+            <li class="card p-8">
+              <h3 class="text-2xl font-semibold">{w.title}</h3>
+              <p class="mt-3 text-base text-muted">{w.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+        <a href="/volunteer" class="btn btn-outline">Find your place to serve</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <section class="pb-24" aria-labelledby="cta-title">
+    <div class="container-page">
+      <div class="card flex flex-col items-start gap-8 p-10 sm:p-14 lg:flex-row lg:items-center lg:justify-between">
+        <div class="max-w-2xl">
+          <h2 id="cta-title" class="text-3xl font-semibold sm:text-4xl">Ready to help a family today?</h2>
+          <p class="mt-3 text-muted">
+            {programPercent}% of your gift goes directly to programs. We publish every number so you can see the difference.
+          </p>
+        </div>
+        <a href="/donate" class="btn btn-donate min-h-14 shrink-0 px-9 text-lg">Give now</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

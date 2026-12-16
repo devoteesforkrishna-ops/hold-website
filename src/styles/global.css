@@ -1,0 +1,101 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/fraunces';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+
+  /* Brand colors, taken from the HOLD logo.
+     accent = navy (links, highlights, focus). 700 on white is 9.6:1. */
+  --color-accent-50: #eef4fb;
+  --color-accent-100: #dbe7f5;
+  --color-accent-200: #b4cde9;
+  --color-accent-500: #2c6aad;
+  --color-accent-600: #0f4f8f;
+  --color-accent-700: #04477f;
+  --color-accent-800: #01315e;
+
+  /* gold = the Donate button. Navy text on gold-400 is 7:1. */
+  --color-gold-100: #fbf1d8;
+  --color-gold-300: #f3d58a;
+  --color-gold-400: #e7b84f;
+  --color-gold-500: #d9a33a;
+  --color-gold-600: #b9811f;
+
+  /* teal = progress and secondary highlights */
+  --color-teal-brand: #0d7970;
+
+  --color-ink: #1c1917;
+  --color-muted: #57534e;
+  --color-line: #e7e5e4;
+  --color-canvas: #fafaf9;
+
+  --shadow-soft: 0 1px 2px rgb(28 25 23 / 0.04), 0 10px 30px -12px rgb(28 25 23 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(28 25 23 / 0.05), 0 18px 40px -14px rgb(28 25 23 / 0.22);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-lg leading-relaxed text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight text-ink;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-accent-600);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition-colors duration-200;
+  }
+  .btn-donate {
+    @apply bg-gold-400 text-accent-800 shadow-soft hover:bg-gold-500;
+  }
+  .btn-outline {
+    @apply border-2 border-line bg-white text-ink hover:border-accent-700 hover:text-accent-800;
+  }
+  .card {
+    @apply rounded-3xl bg-white shadow-soft ring-1 ring-line/70;
+  }
+  .eyebrow {
+    @apply text-sm font-semibold tracking-wider text-accent-700 uppercase;
+  }
+  .section {
+    @apply py-20 sm:py-28;
+  }
+  .field-label {
+    @apply mb-2 block text-base font-semibold text-ink;
+  }
+  .field-input {
+    @apply block min-h-12 w-full rounded-2xl border border-stone-300 bg-white px-4 py-3 text-lg text-ink placeholder:text-stone-400 focus:border-accent-700 focus:outline-none focus:ring-4 focus:ring-accent-100;
+  }
+}

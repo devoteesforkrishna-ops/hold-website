@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { org } from '../lib/data';
+
+const faqs = [
+  ...(org.ein
+    ? [{ q: 'Is my donation tax-deductible?', a: `Yes. ${org.longName} is a registered 501(c)(3), EIN ${org.ein}. You'll receive an emailed receipt for every gift.` }]
+    : []),
+  { q: 'Can I choose which project my gift supports?', a: 'Yes. Mention the project in your message or donation note and we will restrict your gift to it.' },
+  { q: 'How do I volunteer?', a: 'Visit our Volunteer page to explore our ten departments and sign up for the team that fits you.' },
+];
+---
+
+<BaseLayout title="Contact" description={`Get in touch with ${org.name}.`}>
+  <section class="section" aria-labelledby="contact-title">
+    <div class="container-page grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-20">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h1 id="contact-title" class="mt-3 text-5xl font-semibold sm:text-6xl">We'd love to hear from you</h1>
+        <p class="mt-6 text-xl text-muted">Questions about giving, volunteering, or partnering? Send a note and a real person will reply.</p>
+
+        <ul class="mt-10 space-y-4">
+          <li class="card flex items-start gap-4 p-6">
+            <span class="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent-50 text-accent-800" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+            </span>
+            <div>
+              <h2 class="font-sans text-base font-semibold">Email</h2>
+              <a class="text-base text-muted hover:text-accent-800" href={`mailto:${org.email}`}>{org.email}</a>
+            </div>
+          </li>
+          {
+            org.phone && (
+              <li class="card flex items-start gap-4 p-6">
+                <span class="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent-50 text-accent-800" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
+                  </svg>
+                </span>
+                <div>
+                  <h2 class="font-sans text-base font-semibold">Phone</h2>
+                  <a class="text-base text-muted hover:text-accent-800" href={`tel:${org.phone.replace(/[^\d+]/g, '')}`}>
+                    {org.phone}
+                  </a>
+                </div>
+              </li>
+            )
+          }
+          <li class="card flex items-start gap-4 p-6">
+            <span class="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent-50 text-accent-800" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+            </span>
+            <div>
+              <h2 class="font-sans text-base font-semibold">Location</h2>
+              <p class="text-base text-muted">{org.address}</p>
+            </div>
+          </li>
+          <li class="card flex items-start gap-4 p-6">
+            <span class="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent-50 text-accent-800" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"
+                ><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg
+              >
+            </span>
+            <div>
+              <h2 class="font-sans text-base font-semibold">Instagram</h2>
+              <a class="text-base text-muted hover:text-accent-800" href={org.instagram.url} rel="noopener">{org.instagram.handle}</a>
+              <p class="text-sm text-muted">{org.instagram.note}</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card p-6 sm:p-10">
+        <h2 class="text-3xl font-semibold">Send a message</h2>
+        <form id="contact-form" class="mt-8 space-y-6" novalidate>
+          <div class="grid gap-6 sm:grid-cols-2">
+            <div>
+              <label for="c-name" class="field-label">Name</label>
+              <input id="c-name" name="name" type="text" autocomplete="name" required class="field-input" />
+            </div>
+            <div>
+              <label for="c-email" class="field-label">Email</label>
+              <input id="c-email" name="email" type="email" autocomplete="email" required class="field-input" />
+            </div>
+          </div>
+          <div>
+            <label for="c-topic" class="field-label">Topic</label>
+            <select id="c-topic" name="topic" class="field-input">
+              <option>General question</option>
+              <option>Donations & receipts</option>
+              <option>Volunteering</option>
+              <option>Partnerships</option>
+              <option>Media</option>
+            </select>
+          </div>
+          <div>
+            <label for="c-message" class="field-label">Message</label>
+            <textarea id="c-message" name="message" rows="6" required class="field-input"></textarea>
+          </div>
+
+          <p id="contact-error" class="hidden rounded-2xl bg-red-50 px-4 py-3 text-base text-red-800" role="alert"></p>
+          <button type="submit" class="btn btn-donate min-h-14 w-full text-lg sm:w-auto sm:px-10">Send message</button>
+          <div id="contact-status" class="hidden rounded-2xl bg-accent-50 px-4 py-3 text-base" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-canvas py-20 sm:py-24" aria-labelledby="faq-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="faq-title" class="text-4xl font-semibold">Common questions</h2>
+      <div class="mt-8 space-y-4">
+        {
+          faqs.map((f) => (
+            <details class="card group p-6 sm:p-7">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+                {f.q}
+                <span class="text-2xl text-accent-700 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p class="mt-4 text-base text-muted">{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const errorBox = document.getElementById('contact-error');
+  const statusBox = document.getElementById('contact-status');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    errorBox?.classList.add('hidden');
+    const fields = ['name', 'email', 'message'].map((n) => form.elements.namedItem(n) as HTMLInputElement);
+    const invalid = fields.filter((f) => !f.value.trim() || !f.validity.valid);
+    fields.forEach((f) => f.setAttribute('aria-invalid', String(invalid.includes(f))));
+
+    if (invalid.length && errorBox) {
+      errorBox.textContent = 'Please fill in your name, a valid email, and a message.';
+      errorBox.classList.remove('hidden');
+      invalid[0].focus();
+      return;
+    }
+
+    // TODO: send to your form backend (Formspree, Netlify Forms, a serverless function, etc.).
+    if (statusBox) {
+      statusBox.textContent = "Thanks! Your message is ready to send, but the form isn't connected to a backend yet.";
+      statusBox.classList.remove('hidden');
+    }
+    form.reset();
+  });
+</script>

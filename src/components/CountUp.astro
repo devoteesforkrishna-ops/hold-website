@@ -1,0 +1,23 @@
+---
+// Renders the final value in HTML (works without JS, read by screen readers),
+// then animates the visible copy from 0 when scrolled into view.
+interface Props {
+  value: number;
+  format?: 'number' | 'usd' | 'usdCompact' | 'percent';
+  suffix?: string;
+  class?: string;
+}
+
+import { num, usd, usdCompact } from '../lib/data';
+
+const { value, format = 'number', suffix = '', class: className = '' } = Astro.props;
+const text =
+  format === 'usd' ? usd(value) : format === 'usdCompact' ? usdCompact(value) : format === 'percent' ? `${value}%` : num(value);
+---
+
+<span class={className}>
+  <span class="sr-only">{text}{suffix}</span>
+  <span aria-hidden="true" class="tabular-nums" data-countup data-value={value} data-format={format}>{text}</span><span
+    aria-hidden="true">{suffix}</span
+  >
+</span>

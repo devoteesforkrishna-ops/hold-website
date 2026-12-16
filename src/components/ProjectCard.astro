@@ -1,0 +1,55 @@
+---
+import Photo from './Photo.astro';
+import { categoryById, usd, type Project } from '../lib/data';
+
+interface Props {
+  project: Project;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { project, headingLevel: H = 'h3' } = Astro.props;
+const category = categoryById[project.category];
+const pct = Math.min(100, Math.round((project.raised / project.goal) * 100));
+---
+
+<article class="card group flex h-full flex-col overflow-hidden transition-shadow duration-300 hover:shadow-lift">
+  <div class="relative aspect-[3/2] overflow-hidden bg-stone-100">
+    <Photo
+      src={project.image}
+      alt={project.alt}
+      seed={project.id}
+      width={1200}
+      height={800}
+      class="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+    />
+    <span class="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-3 py-1 text-sm font-semibold text-ink shadow-sm">
+      <span class="size-2.5 rounded-full" style={`background:${category?.color}`} aria-hidden="true"></span>
+      {category?.name}
+    </span>
+  </div>
+
+  <div class="flex flex-1 flex-col p-6 sm:p-7">
+    <p class="text-sm font-medium text-muted">{project.location}</p>
+    <H class="mt-1 text-2xl font-semibold">{project.title}</H>
+    <p class="mt-3 text-base text-muted">{project.summary}</p>
+
+    <div class="mt-auto pt-6">
+      <div class="flex items-baseline justify-between gap-3">
+        <p class="text-xl font-bold text-ink">{usd(project.raised)}</p>
+        <p class="text-sm text-muted">of {usd(project.goal)} goal</p>
+      </div>
+      <div
+        class="mt-3 h-2.5 overflow-hidden rounded-full bg-stone-100"
+        role="progressbar"
+        aria-label={`${project.title} funding progress`}
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow={pct}
+        aria-valuetext={`${pct}% funded`}
+      >
+        <div class="h-full rounded-full bg-teal-brand" style={`width:${pct}%`}></div>
+      </div>
+      <p class="mt-2 text-sm font-medium text-muted">{pct}% funded</p>
+    </div>
+  </div>
+</article>

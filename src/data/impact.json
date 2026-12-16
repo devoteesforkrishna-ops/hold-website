@@ -1,0 +1,270 @@
+{
+  "_placeholders": "Leave ein or phone empty to hide them on the site. Values marked PLACEHOLDER below are not real yet: every dollar amount, totals, project goals and the testimonial. Replace them before launch.",
+
+  "org": {
+    "name": "Home of Love and Devotion",
+    "shortName": "HOLD",
+    "longName": "HOLD Foundation",
+    "tagline": "Love · Devotion · Service",
+    "mission": "Let love be our intention, devotion our inspiration, and seva our dharma.",
+    "intro": "Share your time, talents, and compassion to uplift lives and build a better community.",
+    "about": "HOLD Foundation brings people together to serve their communities. Our volunteer teams offer ways to share skills, learn from one another and contribute to work that matters.",
+    "ein": "",
+    "email": "holdfoundation.dnd@gmail.com",
+    "phone": "",
+    "address": "Fort Worth, TX",
+        "instagram": {
+      "url": "https://www.instagram.com/dallas_nepali_devotees/",
+      "handle": "@dallas_nepali_devotees",
+      "note": "Follow us on Instagram for kirtan and mantra meditation gatherings."
+    },
+    "registration": "Registered with the Texas Secretary of State",
+    "zelle": {
+      "recipient": "holdfoundation.dnd@gmail.com",
+      "recipientName": "HOLD Foundation"
+    },
+    "volunteerPortal":"https://hold-foundation-volunteer.pages.dev"
+  },
+
+  "inspiration": {
+    "kicker": "Inspired by the Bhagavad Gita",
+    "sanskrit": "सर्वभूतहिते रताः",
+    "transliteration": "sarva-bhūta-hite ratāḥ",
+    "translation": "Devoted to the welfare of all living beings.",
+    "source": "Bhagavad Gita 5.25",
+    "url": "https://vedabase.io/en/library/bg/5/25/"
+  },
+
+  "values": [
+    { "title": "Love", "body": "We approach every person with compassion, dignity and respect." },
+    { "title": "Devotion", "body": "We bring commitment and care to the work we share." },
+    { "title": "Service", "body": "We put our time and talents to work for our communities." }
+  ],
+
+  "fiscalYear": "2026",
+
+  "totals": {
+    "raised": 50000,
+    "donors": 300,
+    "peopleServed": 2000,
+    "volunteers": 120,
+    "volunteerHours": 5000
+  },
+
+  "categories": [
+    {
+      "id": "outreach",
+      "name": "Community outreach & relief",
+      "amount": 20000,
+      "program": true,
+      "color": "#257de0",
+      "description": "Disaster relief, food and clothing drives."
+    },
+    {
+      "id": "education",
+      "name": "Education & youth",
+      "amount": 10000,
+      "program": true,
+      "color": "#f47230",
+      "description": "Mentorship, tutoring and scholarships."
+    },
+    {
+      "id": "family",
+      "name": "Family & human development",
+      "amount": 7000,
+      "program": true,
+      "color": "#00b894",
+      "description": "Family wellness, women's empowerment, senior support."
+    },
+    {
+      "id": "spiritual",
+      "name": "Spiritual & values",
+      "amount": 6000,
+      "program": true,
+      "color": "#f2a600",
+      "description": "Kirtan, meditation, yoga and cultural events."
+    },
+    {
+      "id": "operations",
+      "name": "Operations & fundraising",
+      "amount": 7000,
+      "program": false,
+      "color": "#ee7fac",
+      "description": "Administration, events and donor outreach."
+    }
+  ],
+
+  "projects": [
+    {
+      "id": "nepal-flood-relief",
+      "title": "Nepal Flood Relief",
+      "category": "outreach",
+      "location": "Dallas, TX → Nepal",
+      "summary": "Fundraisers across Dallas, and a $5,000 gift handed to Nepal's Prime Minister Disaster Relief Fund at the Consulate General of Nepal.",
+      "image": "/images/events/relief-handover.webp",
+      "alt": "HOLD Foundation members present a $5,000 Nepal flood relief check at the Consulate General of Nepal in Dallas",
+      "raised": 5000,
+      "goal": 10000,
+      "featured": true
+    },
+    {
+      "id": "community-seva",
+      "title": "Community Seva Drives",
+      "category": "outreach",
+      "location": "Dallas–Fort Worth",
+      "summary": "Food and clothing donation drives and school-supply kits for underserved families.",
+      "image": "/images/events/community-seva.webp",
+      "alt": "Volunteers prepare food donations and school supplies",
+      "raised": 4000,
+      "goal": 8000,
+      "featured": true
+    },
+    {
+      "id": "festival-fundraisers",
+      "title": "Festival Fundraisers",
+      "category": "spiritual",
+      "location": "ISKCON Dallas",
+      "summary": "Community gatherings like Krishna Janmashtami that bring families together and raise funds for relief.",
+      "image": "/images/events/relief-fundraiser.webp",
+      "alt": "A large group gathers at an evening Nepal relief fundraising event for Krishna Janmashtami",
+      "raised": 3000,
+      "goal": 5000,
+      "featured": true
+    },
+    {
+      "id": "youth-mentorship",
+      "title": "Youth Mentorship & Tutoring",
+      "category": "education",
+      "location": "Dallas–Fort Worth",
+      "summary": "Mentorship, academic tutoring and leadership workshops that help young people grow.",
+      "image": "https://images.unsplash.com/photo-1497486751825-1233686d5d80?auto=format&fit=crop&w=1200&q=75",
+      "alt": "Stack of books and school supplies on a desk",
+      "raised": 2000,
+      "goal": 6000,
+      "featured": false
+    },
+    {
+      "id": "family-wellness",
+      "title": "Family Wellness Workshops",
+      "category": "family",
+      "location": "Dallas–Fort Worth",
+      "summary": "Parenting workshops, women's empowerment, and support for senior citizens.",
+      "image": "https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1200&q=75",
+      "alt": "Volunteers working together at a community event",
+      "raised": 1500,
+      "goal": 5000,
+      "featured": false
+    }
+  ],
+
+  "departments": [
+    {
+      "id": 1,
+      "name": "Community Outreach & Service",
+      "lead": "Mr. Prabhu Acharya and Mr. Rajit Parajuli & Team",
+      "description": "Support neighbors through practical service and humanitarian outreach.",
+      "activities": ["Food and clothing donation drives", "Community service projects", "Disaster relief", "Humanitarian assistance", "Community health and wellness", "Supporting underserved families", "Event logistics"]
+    },
+    {
+      "id": 2,
+      "name": "Education & Youth Development",
+      "lead": "Ms. Nisha Poudel Aryal & Team",
+      "description": "Help young people grow through learning, mentorship and leadership.",
+      "activities": ["Youth mentorship", "Academic tutoring", "Leadership development", "Career guidance", "Scholarship programs", "Language and cultural education", "Children's educational activities", "Life skills workshops"]
+    },
+    {
+      "id": 3,
+      "name": "Family & Human Development",
+      "lead": "Ms. Mana Krishna Adhikari and Ms. Suiktiti Adhikari",
+      "description": "Support the wellbeing and development of individuals and families.",
+      "activities": ["Parenting workshops", "Family wellness programs", "Women empowerment", "Senior citizen support", "Personal development", "Emotional wellness awareness", "Family engagement activities"]
+    },
+    {
+      "id": 4,
+      "name": "Spiritual & Values Initiatives",
+      "lead": "Mr. Kenvas Thapa & Team",
+      "description": "Create spaces for reflection, wellbeing and values-based learning.",
+      "activities": ["Spiritual education", "Meditation and mindfulness", "Kirtan and devotional music", "Values-based education", "Cultural events", "Spiritual retreats", "Yoga and wellness", "Hospitality and event coordination"]
+    },
+    {
+      "id": 5,
+      "name": "Fundraising & Partnerships",
+      "lead": "Ms. Rama Budhathoki and Dr. Deo Pun & Team",
+      "description": "Build relationships and resources that sustain community programs.",
+      "activities": ["Fundraising campaigns", "Donor outreach", "Corporate sponsorships", "Grant writing", "Charity events", "Business partnerships", "Nonprofit partnerships", "Online fundraising"]
+    },
+    {
+      "id": 6,
+      "name": "Finance & Administration",
+      "lead": "Mr. Sangam Aryal and Ms. Manjari Pun",
+      "description": "Keep the foundation organized through sound finance and administration.",
+      "activities": ["Accounting", "Bookkeeping", "Budget preparation", "Expense tracking", "Donation records", "Financial reporting", "Administrative support", "Compliance support", "Data entry"]
+    },
+    {
+      "id": 7,
+      "name": "Social Media & Communications",
+      "lead": "Mr. Sangam Aryal and Ms. Supriya Rana",
+      "description": "Tell the foundation’s story through digital content and creative media.",
+      "activities": ["Social media management", "Graphic design", "Photography", "Videography", "Video editing", "Content writing", "Website management", "Digital marketing", "AI-assisted content creation"]
+    },
+    {
+      "id": 8,
+      "name": "Monitoring, Evaluation & Impact",
+      "lead": "To be assigned",
+      "description": "Measure program outcomes and help teams improve their work.",
+      "activities": ["Program evaluation", "Survey development", "Data collection", "Data analysis", "Research", "Impact measurement", "Annual reporting", "Quality improvement"]
+    },
+    {
+      "id": 9,
+      "name": "Volunteer Engagement & Community Relations",
+      "lead": "To be assigned",
+      "description": "Welcome volunteers and build lasting community relationships.",
+      "activities": ["Volunteer recruitment", "Volunteer onboarding", "Scheduling", "Team coordination", "Community networking", "Volunteer appreciation", "Member engagement", "Community event coordination"]
+    },
+    {
+      "id": 10,
+      "name": "Communications & Documentation",
+      "lead": "To be assigned",
+      "description": "Keep the foundation’s work documented and accessible.",
+      "activities": ["Meeting minutes", "Official correspondence", "Newsletters", "Event documentation", "Annual reports", "Proposal preparation", "Document management", "Translation and proofreading"]
+    }
+  ],
+
+  "boardRoles": ["President & Chairperson", "Vice President", "Secretary", "Treasurer"],
+
+  "whyVolunteer": [
+    { "title": "Help your community", "body": "Support families, mentor young people, or help at community events." },
+    { "title": "Build skills for your future", "body": "Gain hands-on experience you can bring to your résumé and interviews." },
+    { "title": "Get recognition for your service", "body": "Ask your team lead about verified hours, certificates, or references." }
+  ],
+
+  "gallery": [
+    { "src": "/images/events/relief-handover.webp", "alt": "Nepal Flood Relief Fund handover ceremony at the Consulate General of Nepal, Dallas" },
+    { "src": "/images/events/flood-relief.webp", "alt": "Volunteers at an outdoor Nepal flood relief fundraiser" },
+    { "src": "/images/events/relief-fundraiser.webp", "alt": "Nepal relief fundraising event for Krishna Janmashtami at ISKCON Dallas" },
+    { "src": "/images/events/donation-ceremony.webp", "alt": "A group presents a ceremonial donation check for Nepal relief on a decorated stage" },
+    { "src": "/images/events/community-seva.webp", "alt": "Volunteers prepare food donations and school supplies" }
+  ],
+
+  "testimonials": [
+    {
+      "quote": "PLACEHOLDER: Serving with HOLD gave me a family. Every drive, every kirtan, every relief event reminds me why seva matters.",
+      "name": "Volunteer name",
+      "role": "Community Outreach volunteer"
+    }
+  ],
+
+  "givingImpact": [
+    { "amount": 25, "label": "PLACEHOLDER: school supplies for one child" },
+    { "amount": 50, "label": "PLACEHOLDER: a food box for a family" },
+    { "amount": 100, "label": "PLACEHOLDER: a youth mentorship workshop" },
+    { "amount": 250, "label": "PLACEHOLDER: disaster relief for a family in need" }
+  ],
+
+  "images": {
+    "hero": "/images/events/flood-relief.webp",
+    "heroAlt": "HOLD Foundation volunteers at an outdoor Nepal flood relief fundraiser",
+    "about": "/images/events/donation-ceremony.webp",
+    "aboutAlt": "A community donation ceremony for Nepal relief"
+  }
+}

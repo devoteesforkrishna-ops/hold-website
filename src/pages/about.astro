@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Photo from '../components/Photo.astro';
+import { org, images, totals, num, programPercent, values, departments, gallery, inspiration } from '../lib/data';
+
+const leads = departments.filter((d) => !/to be assigned/i.test(d.lead));
+---
+
+<BaseLayout title="About" description={`About ${org.longName}: our values, our teams, and the people behind the work.`}>
+  <section class="section pb-12" aria-labelledby="about-title">
+    <div class="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <p class="eyebrow">About us</p>
+        <h1 id="about-title" class="mt-3 text-5xl font-semibold sm:text-6xl">Grounded in our values</h1>
+        <p class="mt-6 text-xl text-muted">{org.about}</p>
+        <p class="mt-4 text-muted">
+          Inspired by the Bhagavad Gita’s call to be <em>{inspiration.translation.toLowerCase().replace(/\.$/, '')}</em>, we serve through
+          community outreach, education, family development and spiritual programs.
+        </p>
+      </div>
+      <Photo src={images.about} alt={images.aboutAlt} seed="about" width={1440} height={1015} class="aspect-[4/3] w-full rounded-3xl object-cover shadow-lift" />
+    </div>
+  </section>
+
+  <section class="section pt-12" aria-labelledby="values-title">
+    <div class="container-page">
+      <h2 id="values-title" class="text-4xl font-semibold">{org.tagline}</h2>
+      <ul class="mt-10 grid gap-6 md:grid-cols-3">
+        {
+          values.map((v) => (
+            <li class="card p-8">
+              <h3 class="text-3xl font-semibold text-accent-800">{v.title}</h3>
+              <p class="mt-3 text-base text-muted">{v.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-canvas py-20 sm:py-24" aria-labelledby="numbers-title">
+    <div class="container-page">
+      <h2 id="numbers-title" class="text-4xl font-semibold">By the numbers</h2>
+      <dl class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="card p-7"><dt class="text-base text-muted">Volunteer departments</dt><dd class="mt-2 font-display text-4xl font-semibold">{departments.length}</dd></div>
+        <div class="card p-7"><dt class="text-base text-muted">Volunteers</dt><dd class="mt-2 font-display text-4xl font-semibold">{num(totals.volunteers)}+</dd></div>
+        <div class="card p-7"><dt class="text-base text-muted">Volunteer hours</dt><dd class="mt-2 font-display text-4xl font-semibold">{num(totals.volunteerHours)}</dd></div>
+        <div class="card p-7"><dt class="text-base text-muted">To programs</dt><dd class="mt-2 font-display text-4xl font-semibold">{programPercent}%</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="gallery-title">
+    <div class="container-page">
+      <h2 id="gallery-title" class="text-4xl font-semibold">Moments from our seva</h2>
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+        {
+          gallery.map((g, i) => (
+            <li class={i < 2 ? 'lg:col-span-3' : 'lg:col-span-2'}>
+              <Photo src={g.src} alt={g.alt} seed={`gallery-${i}`} width={1440} height={1080} class="aspect-[4/3] w-full rounded-3xl object-cover shadow-soft" />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-canvas" aria-labelledby="team-title">
+    <div class="container-page">
+      <h2 id="team-title" class="text-4xl font-semibold">Our department leads</h2>
+      <p class="mt-3 max-w-2xl text-muted">The volunteers who guide each of our teams.</p>
+      <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          leads.map((d) => (
+            <li class="card p-7">
+              <p class="text-sm font-semibold tracking-wide text-accent-700 uppercase">{d.name}</p>
+              <p class="mt-2 text-lg font-semibold text-ink">{d.lead}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Get involved">
+    <div class="container-page">
+      <div class="card flex flex-col gap-6 p-10 sm:flex-row sm:items-center sm:justify-between">
+        <p class="font-display text-2xl font-semibold sm:text-3xl">Join us in serving our community.</p>
+        <div class="flex flex-col gap-3 sm:flex-row">
+          <a href="/volunteer" class="btn btn-outline">Volunteer</a>
+          <a href="/donate" class="btn btn-donate">Donate</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

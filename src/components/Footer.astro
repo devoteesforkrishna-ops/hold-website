@@ -1,0 +1,51 @@
+---
+import Logo from './Logo.astro';
+import { org, programPercent } from '../lib/data';
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-auto border-t border-line bg-canvas">
+  <div class="container-page grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="lg:col-span-2">
+      <Logo />
+      <p class="mt-5 max-w-md text-base text-muted">{org.mission}</p>
+      <p class="mt-4 text-base text-muted">
+        <strong class="font-semibold text-ink">{programPercent}%</strong> of every dollar goes directly to programs.
+      </p>
+    </div>
+
+    <nav aria-label="Footer">
+      <h2 class="font-sans text-sm font-semibold tracking-wider text-ink uppercase">Explore</h2>
+      <ul class="mt-4 space-y-3 text-base">
+        <li><a class="text-muted hover:text-accent-800" href="/about">About us</a></li>
+        <li><a class="text-muted hover:text-accent-800" href="/volunteer">Volunteer</a></li>
+        <li><a class="text-muted hover:text-accent-800" href="/where-your-money-goes">Where your money goes</a></li>
+        <li><a class="text-muted hover:text-accent-800" href="/donate">Donate</a></li>
+        <li><a class="text-muted hover:text-accent-800" href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="font-sans text-sm font-semibold tracking-wider text-ink uppercase">Get in touch</h2>
+      <address class="mt-4 space-y-3 text-base text-muted not-italic">
+        <p>{org.address}</p>
+        <p><a class="hover:text-accent-800" href={`mailto:${org.email}`}>{org.email}</a></p>
+        {org.phone && <p><a class="hover:text-accent-800" href={`tel:${org.phone.replace(/[^\d+]/g, '')}`}>{org.phone}</a></p>}
+        <p>
+          <a class="inline-flex items-center gap-2 hover:text-accent-800" href={org.instagram.url} rel="noopener">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"
+              ><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg
+            >
+            Instagram <span class="sr-only">{org.instagram.handle}</span>
+          </a>
+        </p>
+      </address>
+    </div>
+  </div>
+  <div class="border-t border-line">
+    <div class="container-page flex flex-col gap-2 py-6 text-sm text-muted sm:flex-row sm:justify-between">
+      <p>&copy; {year} {org.longName} ({org.name}).{org.ein ? ` A registered 501(c)(3) nonprofit. EIN ${org.ein}.` : ` Nonprofit corporation. ${org.registration}.`}</p>
+      {org.ein && <p>Donations are tax-deductible to the extent allowed by law.</p>}
+    </div>
+  </div>
+</footer>

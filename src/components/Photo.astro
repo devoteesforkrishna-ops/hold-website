@@ -1,0 +1,29 @@
+---
+// Stock photo with a graceful fallback if the remote image fails to load.
+import { fallbackImage } from '../lib/data';
+
+interface Props {
+  src: string;
+  alt: string;
+  seed: string;
+  width?: number;
+  height?: number;
+  class?: string;
+  eager?: boolean;
+}
+
+const { src, alt, seed, width = 1200, height = 800, class: className = '', eager = false } = Astro.props;
+const fallback = fallbackImage(seed, width, height);
+---
+
+<img
+  src={src}
+  alt={alt}
+  width={width}
+  height={height}
+  class={className}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding={eager ? 'sync' : 'async'}
+  fetchpriority={eager ? 'high' : undefined}
+  onerror={`this.onerror=null;this.src='${fallback}'`}
+/>
