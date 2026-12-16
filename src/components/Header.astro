@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { org } from '../lib/data';
+import { org, cleanPath } from '../lib/data';
 
 const links = [
   { href: '/', label: 'Home' },
@@ -10,7 +10,7 @@ const links = [
   { href: '/contact', label: 'Contact' },
 ];
 
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const path = cleanPath(Astro.url.pathname);
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 

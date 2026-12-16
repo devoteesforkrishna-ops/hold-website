@@ -47,3 +47,6 @@ export const num = (n: number) => new Intl.NumberFormat('en-US').format(n);
 
 /** Fallback image if a stock photo URL ever fails to load. */
 export const fallbackImage = (seed: string, w = 1200, h = 800) => `https://picsum.photos/seed/${seed}/${w}/${h}`;
+
+/** The page's clean path: "/about.html" or "/about/" → "/about", "/index.html" → "/". */
+export const cleanPath = (pathname: string) => pathname.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1') || '/';
