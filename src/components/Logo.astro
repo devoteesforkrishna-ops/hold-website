@@ -2,10 +2,10 @@
 import { org } from '../lib/data';
 ---
 
-<span class="flex items-center gap-3">
-  <img src="/images/hold-logo-192.png" alt="" width="192" height="192" class="size-12 shrink-0 sm:size-14" />
+<span class="flex items-center gap-2 sm:gap-3">
+  <img src="/images/hold-logo-192.png" alt="" width="192" height="192" class="size-11 shrink-0 sm:size-14" />
   <span class="flex flex-col">
     <span class="font-display text-xl leading-none font-semibold text-ink sm:text-2xl">{org.shortName}</span>
-    <span class="mt-1 hidden text-xs leading-tight sm:block font-medium whitespace-nowrap text-muted/80 sm:text-sm">{org.name}</span>
+    <span class="mt-1 max-w-[6.5rem] text-[0.68rem] leading-tight font-medium text-muted/80 min-[400px]:max-w-none min-[400px]:whitespace-nowrap min-[400px]:text-xs sm:text-sm">{org.name}</span>
   </span>
 </span>
