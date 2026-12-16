@@ -43,7 +43,7 @@ npm run preview  # serve the built site
 - [ ] Replace every value marked PLACEHOLDER in `src/data/impact.json` (totals, spending split, project amounts, testimonial, giving examples), or hide those sections.
 - [ ] Confirm the name Zelle shows for holdfoundation.dnd@gmail.com and set `org.zelle.recipientName` to match.
 - [ ] Add `org.ein` once HOLD has IRS 501(c)(3) status. Until then the site does not call donations tax-deductible.
-- [ ] Set `site` in `astro.config.mjs` to your domain.
+- [x] Live at https://holdfoundation.org (Cloudflare Worker `hold-website`, auto-deploys on every push to `main`).
 - [ ] Connect the contact form to a form backend (Formspree, Netlify Forms, …). See the `TODO` in `src/pages/contact.astro`.
 - [ ] Link the real annual report on the Where Your Money Goes page.
 
