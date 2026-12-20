@@ -373,19 +373,19 @@
   "givingImpact": [
     {
       "amount": 25,
-      "label": "PLACEHOLDER: school supplies for one child"
+      "label": "A school-supply kit for one child"
     },
     {
       "amount": 50,
-      "label": "PLACEHOLDER: a food box for a family"
+      "label": "Groceries for a family through a seva food drive"
     },
     {
       "amount": 100,
-      "label": "PLACEHOLDER: a youth mentorship workshop"
+      "label": "Snacks and materials for a youth tutoring session"
     },
     {
       "amount": 250,
-      "label": "PLACEHOLDER: disaster relief for a family in need"
+      "label": "Emergency relief for a family after a disaster in Nepal"
     }
   ],
   "images": {
